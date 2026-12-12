@@ -1,0 +1,282 @@
+/* LOGIN PAGE CSS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #edf4ff;
+    color: #19385f;
+}
+
+/* NAVBAR */
+
+header {
+    height: 54px;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 7%;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.logo-icon {
+    color: #287fd0;
+    font-size: 27px;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #52647b;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #287fd0;
+}
+
+.active {
+    color: #287fd0;
+}
+
+/* MAIN BOX */
+
+.login-container {
+    width: 52%;
+    margin: 10px auto;
+    display: flex;
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+/* LEFT SIDE */
+
+.left-panel {
+    width: 42%;
+    background: #09264e;
+    color: white;
+    padding: 18px 26px;
+}
+
+.small-tag {
+    color: #9bcfff;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.left-panel h1 {
+    font-size: 28px;
+    margin-top: 10px;
+}
+
+.left-panel h1 span {
+    display: block;
+    color: #7fc5ff;
+}
+
+.description {
+    font-size: 14px;
+    color: #d2e4f7;
+    margin-top: 8px;
+}
+
+.student-image {
+    width: 100%;
+    height: 165px;
+    margin: 14px 0;
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+.student-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* RIGHT SIDE - FORM */
+
+.right-panel {
+    width: 58%;
+    padding: 16px 30px;
+    background: white;
+}
+
+.form-tag {
+    display: inline-block;
+    background: #e2f3ff;
+    color: #287fd0;
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.form-heading h2 {
+    font-size: 22px;
+    margin-top: 8px;
+}
+
+.form-heading p {
+    font-size: 11px;
+    color: #8592a4;
+    margin: 4px 0 12px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 9px;
+}
+
+.form-group label {
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.form-group input {
+    width: 100%;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid #d2d9e3;
+    border-radius: 6px;
+}
+
+.form-group select {
+    width: 100%;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid #d2d9e3;
+    border-radius: 6px;
+    background: white;
+}
+
+.password-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-box input {
+    padding-right: 38px;
+}
+
+.eye-btn {
+    position: absolute;
+    right: 6px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 3px 0 10px;
+}
+
+.remember {
+    display: flex;
+    gap: 6px;
+    font-size: 11px;
+    color: #52647b;
+    align-items: center;
+}
+
+.options a {
+    color: #287fd0;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.register-btn {
+    width: 100%;
+    height: 38px;
+    background: #287fd0;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.bottom-links {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.bottom-links p {
+    font-size: 11px;
+    color: #52647b;
+}
+
+.bottom-links a {
+    color: #287fd0;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    color: #8795a7;
+    font-size: 11px;
+    padding: 6px;
+}
+
+/* MOBILE */
+
+@media (max-width: 900px) {
+    .login-container {
+        width: 92%;
+        flex-direction: column;
+    }
+
+    .left-panel {
+        width: 100%;
+        padding: 25px;
+    }
+
+    .right-panel {
+        width: 100%;
+        padding: 25px;
+    }
+
+    .student-image {
+        height: 200px;
+    }
+}
+
+@media (max-width: 500px) {
+    nav {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .left-panel h1 {
+        font-size: 26px;
+    }
+}
