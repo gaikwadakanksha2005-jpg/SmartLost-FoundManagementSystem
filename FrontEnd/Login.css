@@ -1,3 +1,4 @@
+
 /* LOGIN PAGE CSS */
 
 * {
@@ -15,12 +16,12 @@ body {
 /* NAVBAR */
 
 header {
-    height: 54px;
+    min-height: 54px;
     background: white;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 7%;
+    padding: 10px 7%;
 }
 
 .logo {
@@ -112,7 +113,7 @@ nav a:hover {
     object-fit: cover;
 }
 
-/* RIGHT SIDE - FORM */
+/* RIGHT SIDE */
 
 .right-panel {
     width: 58%;
@@ -140,6 +141,8 @@ nav a:hover {
     color: #8592a4;
     margin: 4px 0 12px;
 }
+
+/* INPUT FIELDS */
 
 .form-group {
     display: flex;
@@ -188,6 +191,8 @@ nav a:hover {
     cursor: pointer;
 }
 
+/* OPTIONS */
+
 .options {
     display: flex;
     justify-content: space-between;
@@ -203,12 +208,18 @@ nav a:hover {
     align-items: center;
 }
 
+.remember input {
+    width: auto;
+}
+
 .options a {
     color: #287fd0;
     text-decoration: none;
     font-size: 11px;
     font-weight: bold;
 }
+
+/* LOGIN BUTTON */
 
 .register-btn {
     width: 100%;
@@ -221,6 +232,12 @@ nav a:hover {
     font-weight: bold;
     cursor: pointer;
 }
+
+.register-btn:hover {
+    background: #09264e;
+}
+
+/* BOTTOM LINKS */
 
 .bottom-links {
     text-align: center;
@@ -238,18 +255,10 @@ nav a:hover {
     font-weight: bold;
 }
 
-/* FOOTER */
-
-footer {
-    text-align: center;
-    color: #8795a7;
-    font-size: 11px;
-    padding: 6px;
-}
-
 /* MOBILE */
 
 @media (max-width: 900px) {
+
     .login-container {
         width: 92%;
         flex-direction: column;
@@ -268,9 +277,16 @@ footer {
     .student-image {
         height: 200px;
     }
+
 }
 
 @media (max-width: 500px) {
+
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
     nav {
         gap: 12px;
         flex-wrap: wrap;
@@ -279,4 +295,5 @@ footer {
     .left-panel h1 {
         font-size: 26px;
     }
+
 }
