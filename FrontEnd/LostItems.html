@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lost Items</title>
+    <link rel="stylesheet" href="LostItems.css">
+</head>
+<body>
+
+<header>
+    <h2>🔍 Smart Lost & Found</h2>
+   <nav>
+            <a href="Home.html">Home</a>
+            <a href="Dashboard.html">Dashboard</a>
+            <a href="LostItems.html"class="active">Lost Items</a>
+            <a href="FoundItems.html">Found Items</a>
+            <a href="MyClaims.html">My Claims</a>
+            <a href="Matches.html">Matches</a>
+            <a href="MyReports.html">MyReports</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </nav>
+</header>
+
+<div class="container">
+    <h1>Lost Items</h1>
+    <p class="subtitle">Find your lost belongings reported by others.</p>
+     <!-- Search and Category Filter -->
+    <div class="search-row">
+
+        <input type="text" id="search"
+               placeholder="🔍 Search found items...">
+
+        <button class="filter active" data-category="All">All</button>
+
+        <button class="filter" data-category="ID Card">ID Card</button>
+
+        <button class="filter" data-category="Books">Books</button>
+
+        <button class="filter" data-category="Wallet">Wallet</button>
+
+        <button class="filter" data-category="Bag">Bag</button>
+
+        <button class="filter" data-category="Keys">Keys</button>
+
+        <button class="filter" data-category="Electronics">Electronics</button>
+
+        <button class="filter" data-category="Other">Other</button>
+
+    </div>
+
+
+   
+
+    <div id="itemList" class="item-list"></div>
+
+    <p class="footer">♥ Bringing our campus closer, one find at a time.</p>
+</div>
+
+<script src="LostItems.js"></script>
+</body>
+</html>
+
+
+
+
