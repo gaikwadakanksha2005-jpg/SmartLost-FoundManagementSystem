@@ -13,43 +13,51 @@ body {
 
 /* Header */
 
+
+/* Navbar */
 header {
-    height: 54px;
+    min-height: 60px;
     background: white;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 7%;
+    padding: 10px 7%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 19px;
-    font-weight: bold;
-}
-
-.logo-icon {
-    color: #287fd0;
-    font-size: 27px;
+header h2 {
+    color: #19385f;
+    font-size: 21px;
 }
 
 nav {
     display: flex;
+    flex-wrap: wrap;
     gap: 25px;
 }
 
 nav a {
     text-decoration: none;
     color: #52647b;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: bold;
 }
 
 nav a:hover,
-.active {
+nav a.active {
     color: #287fd0;
+}
+
+@media (max-width: 900px) {
+    header {
+        padding: 12px 4%;
+    }
+
+    nav {
+        gap: 15px;
+    }
 }
 
 /* Hero */
