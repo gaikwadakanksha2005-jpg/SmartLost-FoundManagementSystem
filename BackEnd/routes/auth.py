@@ -11,6 +11,8 @@ auth_bp = Blueprint('auth', __name__)
 def registration():
 
     data = request.get_json()
+    if not data:
+        return jsonify({"message": "Invalid data"})
 
     user = check_user(data['email'])
 
@@ -31,6 +33,8 @@ def registration():
 def login():
 
     data = request.get_json()
+    if not data:
+        return jsonify({"message": "Invalid data"})
 
     user = login_user(
         data['email'],
