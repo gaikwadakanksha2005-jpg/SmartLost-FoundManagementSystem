@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Lost & Found | Dashboard</title>
+
+    <link rel="stylesheet" href="Dashboard.css">
+</head>
+
+<body>
+
+    <!-- STUDENT NAVBAR -->
+
+    <header>
+
+        <div class="logo">
+            <h2>🔍 Smart Lost & Found</h2>
+        </div>
+
+        <nav>
+
+            <a href="Home.html">Home</a>
+
+            <a href="Dashboard.html" class="active">Dashboard</a>
+
+            <a href="LostItems.html">Lost Items</a>
+
+            <a href="FoundItems.html">Found Items</a>
+
+            <a href="Notifications.html">🔔Notifications</a>
+
+            <a href="#" class="logout-link"
+               onclick="logout(); return false;">
+                Logout
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <main class="dash-container">
+
+        <!-- WELCOME -->
+
+        <div class="dash-heading">
+
+            <h2 id="welcomeUser">Loading student...</h2>
+
+            <p>Here is what's happening in your campus today.</p>
+
+        </div>
+
+
+        <!-- STATISTICS -->
+
+        <div class="stats-row">
+
+            <div class="stat-card blue">
+
+                <span class="stat-icon">📦</span>
+
+                <div>
+                    <h3 id="lostCount">0</h3>
+                    <p>Total Lost Items</p>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card green">
+
+                <span class="stat-icon">✅</span>
+
+                <div>
+                    <h3 id="foundCount">0</h3>
+                    <p>Total Found Items</p>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card orange">
+
+                <span class="stat-icon">🤝</span>
+
+                <div>
+                    <h3 id="returnedCount">0</h3>
+                    <p>Matched / Returned</p>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card red">
+
+                <span class="stat-icon">⏳</span>
+
+                <div>
+                    <h3 id="pendingCount">0</h3>
+                    <p>Pending Items</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUICK ACTIONS -->
+
+        <h3 class="section-heading">Quick Actions</h3>
+
+        <div class="actions-row">
+
+            <a href="LostReport.html" class="action-btn">
+                + Report Lost Item
+            </a>
+
+            <a href="FoundReport.html" class="action-btn green-btn">
+                + Report Found Item
+            </a>
+
+            <a href="MyReports.html" class="action-btn outline-btn">
+                My Reports
+            </a>
+
+            <a href="MyClaims.html" class="action-btn outline-btn">
+                My Claims
+            </a>
+
+            <a href="Matches.html" class="action-btn outline-btn">
+                Matches
+            </a>
+
+            <a href="QR.html" class="action-btn outline-btn">
+                My QR Codes
+            </a>
+
+        </div>
+
+
+        <!-- RECENT ITEMS -->
+
+        <div class="tables-row">
+
+            <!-- LOST ITEMS -->
+
+            <div class="table-card">
+
+                <h3>Recent Lost Items</h3>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Location</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentLostItems">
+
+                        <tr>
+                            <td colspan="4">Loading...</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- FOUND ITEMS -->
+
+            <div class="table-card">
+
+                <h3>Recent Found Items</h3>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Location</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentFoundItems">
+
+                        <tr>
+                            <td colspan="4">Loading...</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <script src="Dashboard.js"></script>
+
+</body>
+</html>
