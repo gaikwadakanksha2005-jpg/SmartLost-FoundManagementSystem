@@ -15,6 +15,7 @@ function getStatusClass(status) {
 
 /* DISPLAY LOST ITEMS */
 
+
 function displayLostItems(items) {
 
     let table = document.getElementById("recentLostItems");
@@ -24,7 +25,7 @@ function displayLostItems(items) {
     if (!items || items.length == 0) {
 
         table.innerHTML =
-            "<tr><td colspan='4'>No lost items reported yet.</td></tr>";
+            "<tr><td colspan='5'>No lost items reported yet.</td></tr>";
 
         return;
     }
@@ -41,6 +42,12 @@ function displayLostItems(items) {
                         ${item.status || "Pending"}
                     </span>
                 </td>
+                <td>
+                    <a href="ItemStatusHistory.html?item_id=${item.item_id}"
+                        class="history-btn">
+                        View History
+                    </a>
+                </td>
             </tr>
         `;
 
@@ -48,8 +55,8 @@ function displayLostItems(items) {
 
 }
 
-
 /* DISPLAY FOUND ITEMS */
+
 
 function displayFoundItems(items) {
 
@@ -60,7 +67,7 @@ function displayFoundItems(items) {
     if (!items || items.length == 0) {
 
         table.innerHTML =
-            "<tr><td colspan='4'>No found items reported yet.</td></tr>";
+            "<tr><td colspan='5'>No found items reported yet.</td></tr>";
 
         return;
     }
@@ -77,13 +84,18 @@ function displayFoundItems(items) {
                         ${item.status || "Pending"}
                     </span>
                 </td>
+                <td>
+                   <a href="ItemStatusHistory.html?item_id=${item.item_id}"
+                        class="history-btn">
+                        View History
+                    </a>
+                </td>
             </tr>
         `;
 
     });
 
 }
-
 
 /* FETCH DASHBOARD DATA */
 
