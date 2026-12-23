@@ -2,7 +2,7 @@
 function loginStudent() {
 
     // Get values from form
-    let email = document.getElementById("loginEmail").value;
+    let email = document.getElementById("loginEmail").value.trim();
     let password = document.getElementById("loginPass").value;
     let role = document.getElementById("loginRole").value;
 
@@ -36,11 +36,6 @@ function loginStudent() {
         }
 
         alert(data.message);
-
-        localStorage.setItem(
-            "loggedInUser",
-            JSON.stringify(data.user)
-        );
 
         if (data.user.role.toLowerCase() == "admin") {
             window.location.href = "Admin.html";
