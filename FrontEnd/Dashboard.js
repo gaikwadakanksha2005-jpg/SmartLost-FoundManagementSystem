@@ -167,57 +167,14 @@ function loadDashboard() {
             "Welcome to Smart Lost & Found";
 
         document.getElementById("recentLostItems").innerHTML =
-            "<tr><td colspan='4'>Unable to load lost items.</td></tr>";
+            "<tr><td colspan='5'>Unable to load lost items.</td></tr>";
 
         document.getElementById("recentFoundItems").innerHTML =
-            "<tr><td colspan='4'>Unable to load found items.</td></tr>";
+            "<tr><td colspan='5'>Unable to load found items.</td></tr>";
 
     });
 
 }
-
-
-/* LOGOUT FUNCTION */
-
-function logout() {
-
-    fetch(`${API_URL}/api/logout`, {
-
-        method: "POST",
-        credentials: "include"
-
-    })
-
-    .then(function(response) {
-
-        if (!response.ok) {
-            throw new Error("Logout failed.");
-        }
-
-        return response.json();
-
-    })
-
-    .then(function(data) {
-
-        localStorage.removeItem("loggedInUser");
-
-        alert("Logout successful");
-
-        window.location.href = "Login.html";
-
-    })
-
-    .catch(function(error) {
-
-        console.log("Logout Error:", error);
-
-        alert("Unable to logout. Please try again.");
-
-    });
-
-}
-
 
 /* LOAD DASHBOARD */
 
