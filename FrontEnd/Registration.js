@@ -15,8 +15,8 @@ function togglePass(id, btn) {
 
 function registerStudent() {
 
-    let name = document.getElementById("fullName").value;
-    let email = document.getElementById("regEmail").value;
+    let name = document.getElementById("fullName").value.trim();
+    let email = document.getElementById("regEmail").value.trim();
     let phone = document.getElementById("phone").value;
     let password = document.getElementById("pass1").value;
     let confirmPassword = document.getElementById("pass2").value;
@@ -25,7 +25,7 @@ function registerStudent() {
     let rollNumber = document.getElementById("rollNumber").value;
 
     if (password != confirmPassword) {
-        alert("Password do not match!");
+        alert("Passwords do not match!");
         return;
     }
 
@@ -39,7 +39,7 @@ function registerStudent() {
         rno: rollNumber
     };
 
-    fetch("http://127.0.0.1:5000/api/register", {
+    fetch("http://10.98.223.129:5000/api/register", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
