@@ -39,7 +39,7 @@ function registerStudent() {
         rno: rollNumber
     };
 
-    fetch("http://10.98.223.129:5000/api/register", {
+    fetch("http://127.0.0.1:5000/api/register", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"

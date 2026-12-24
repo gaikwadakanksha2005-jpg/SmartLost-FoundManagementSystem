@@ -14,8 +14,8 @@ function loginStudent() {
     };
 
     // Send data to Flask
-    // fetch("http://127.0.0.1:5000/api/login", {
-    fetch("http://10.98.223.129:5000/api/login", {
+    fetch("http://127.0.0.1:5000/api/login", {
+    
         method: "POST",
         credentials: "include",
         headers: {
