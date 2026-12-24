@@ -1,5 +1,5 @@
 
- // Map location values
+// Map location values
 let latitude = null;
 let longitude = null;
 let marker = null;
@@ -37,7 +37,7 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
 }).addTo(map);
 
 
-// Permanent IMCC Campus Marker
+// Permanent IMCC Marker
 let imccMarker = L.marker([imccLat, imccLng]).addTo(map);
 
 imccMarker.bindPopup(
@@ -47,7 +47,6 @@ imccMarker.bindPopup(
 
 // Select Lost Item Location
 function selectLocation(lat, lng) {
-
     latitude = lat;
     longitude = lng;
 
@@ -64,85 +63,76 @@ function selectLocation(lat, lng) {
 
 // Click on Map
 map.on("click", function(e) {
-
     selectLocation(e.latlng.lat, e.latlng.lng);
-
 });
 
 
 // Use My Location
 document.getElementById("currentBtn").onclick = function() {
+    navigator.geolocation.getCurrentPosition(
+        function(pos) {
+            let lat = pos.coords.latitude;
+            let lng = pos.coords.longitude;
 
-    navigator.geolocation.getCurrentPosition(function(pos) {
+            if (!puneBounds.contains([lat, lng])) {
+                alert("Your current location is outside Pune city.");
+                return;
+            }
 
-        let lat = pos.coords.latitude;
-        let lng = pos.coords.longitude;
-
-        if (!puneBounds.contains([lat, lng])) {
-
-            alert("Your current location is outside Pune city.");
-            return;
-
+            map.setView([lat, lng], 17);
+            selectLocation(lat, lng);
+        },
+        function() {
+            alert("Location permission denied. Please click on map.");
         }
-
-        map.setView([lat, lng], 17);
-
-        selectLocation(lat, lng);
-
-    }, function() {
-
-        alert("Location permission denied. Please click on map.");
-
-    });
-
+    );
 };
 
 
 // Image Preview
 document.getElementById("photo").onchange = function() {
-
     let file = this.files[0];
 
     if (file) {
-
         let reader = new FileReader();
 
         reader.onload = function() {
-
             let img = document.getElementById("preview");
-
             img.src = reader.result;
             img.style.display = "block";
-
         };
 
         reader.readAsDataURL(file);
     }
-
 };
+
+
+// Form Submission
+document.getElementById("lostForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    reportItem();
+});
 
 
 // Report Lost Item
 function reportItem() {
 
-    if (latitude == null || longitude == null) {
+    console.log("ReportItem function called");
 
-        alert("Please select location on map");
+    if (latitude === null || longitude === null) {
+        alert("Please select location on map.");
         return;
-
     }
 
     let formData = new FormData();
 
-    formData.append("name", document.getElementById("itemName").value);
+    formData.append("name", document.getElementById("itemName").value.trim());
     formData.append("category", document.getElementById("category").value);
-    formData.append("location", document.getElementById("location").value);
+    formData.append("location", document.getElementById("location").value.trim());
     formData.append("date", document.getElementById("lostDate").value);
-    formData.append("description", document.getElementById("description").value);
-
+    formData.append("description", document.getElementById("description").value.trim());
     formData.append("latitude", latitude);
     formData.append("longitude", longitude);
-
 
     let photo = document.getElementById("photo").files[0];
 
@@ -150,44 +140,68 @@ function reportItem() {
         formData.append("photo", photo);
     }
 
+    console.log("Sending request to backend...");
 
     fetch("http://127.0.0.1:5000/api/item", {
-
         method: "POST",
         credentials: "include",
         body: formData
-
     })
 
     .then(function(response) {
+        console.log("API Status:", response.status);
 
-    if (response.ok) {
+        return response.json().then(function(data) {
 
-        window.location.replace(
-            "http://127.0.0.1:5500/FrontEnd/LostItems.html"
-        );
+            console.log("Backend Response:", data);
 
-        return;
-    }
+            if (!response.ok) {
 
-    return response.json().then(function(data) {
+                if (response.status === 401) {
+                    alert("Please login again.");
+                    window.location.href = "Login.html";
+                    return;
+                }
 
-        alert(data.message || "Unable to report lost item");
+                throw new Error(data.message || "Unable to report lost item.");
+            }
 
-        if (response.status == 401) {
+            alert("Lost item reported successfully!");
 
-            window.location.href =
-                "http://127.0.0.1:5500/FrontEnd/Login.html";
+            window.location.href = "LostItems.html";
+        });
+    })
+
+    .catch(function(error) {
+        console.error("Lost Report Error:", error);
+        alert(error.message || "Something went wrong. Please try again.");
+    });
+}
+
+
+// LOGOUT FUNCTION
+function logout() {
+    fetch("http://127.0.0.1:5000/api/logout", {
+        method: "POST",
+        credentials: "include"
+    })
+
+    .then(function(response) {
+        if (!response.ok) {
+            throw new Error("Logout failed.");
         }
 
-    });
+        return response.json();
+    })
 
-})
+    .then(function(data) {
+        localStorage.removeItem("loggedInUser");
+        alert("Logout successful");
+        window.location.href = "Login.html";
+    })
+
     .catch(function(error) {
-
-        console.log("Error:", error);
-        alert("Something went wrong");
-
+        console.log("Logout Error:", error);
+        alert("Unable to logout. Please try again.");
     });
-
 }

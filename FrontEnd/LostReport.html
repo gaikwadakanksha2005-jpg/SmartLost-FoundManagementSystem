@@ -1,49 +1,55 @@
+
 <!DOCTYPE html>
 <html>
 <head>
     <title>Report Lost Item</title>
+
     <link rel="stylesheet" href="LostReport.css">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
+
 <body>
 
 <header>
     <div class="logo">
-        <span class="logo-icon">⌕</span>
-        <span>Smart Lost & Found</span>
+        <h2>🔍 Smart Lost & Found</h2>
     </div>
+
     <nav>
         <a href="Home.html">Home</a>
         <a href="Dashboard.html">Dashboard</a>
         <a href="LostItems.html">Lost Items</a>
         <a href="FoundItems.html">Found Items</a>
-        <a href="Matches.html">Matches</a>
-        <a href="Profile.html">Profile</a>
-        <a href="#" onclick="logout()">Logout</a>
+        <a href="#" onclick="logout(); return false;">Logout</a>
     </nav>
 </header>
 
 <div class="box">
+
     <h1>Report Lost Item</h1>
 
-    <form onsubmit="reportItem(); return false;">
+    <form id="lostForm">
+
         <label>Item Name</label>
         <input type="text" id="itemName" required>
 
         <label>Category</label>
         <select id="category" required>
             <option value="">Select Category</option>
-            <option>ID Card</option>
-            <option>Books</option>
-            <option>Wallet</option>
-            <option>Bag</option>
-            <option>Keys</option>
-            <option>Electronics</option>
-            <option>Other</option>
+            <option value="ID Card">ID Card</option>
+            <option value="Books">Books</option>
+            <option value="Wallet">Wallet</option>
+            <option value="Bag">Bag</option>
+            <option value="Keys">Keys</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Other">Other</option>
         </select>
 
         <label>Location</label>
-        <input type="text" id="location" placeholder="Ex: Near Library" required>
+        <input type="text" id="location"
+               placeholder="Ex: Near Library" required>
 
         <label>Date Lost</label>
         <input type="date" id="lostDate" required>
@@ -53,18 +59,30 @@
 
         <label>Upload Photo</label>
         <input type="file" id="photo" accept="image/*">
-        <img id="preview">
+
+        <img id="preview" style="display:none; max-width:200px;">
 
         <h3>Select Location on Map</h3>
-        <button type="button" id="currentBtn">Use My Location</button>
+
+        <button type="button" id="currentBtn">
+            Use My Location
+        </button>
+
         <div id="map"></div>
+
         <p id="coordinates">No location selected</p>
 
-        <button type="submit" class="submit-btn">Submit</button>
+        <button type="submit" class="submit-btn" id="submitBtn">
+            Submit
+        </button>
+
     </form>
+
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="LostReport.js"></script>
+<script src="Logout.js"></script>
+
 </body>
-</html>    
+</html>
