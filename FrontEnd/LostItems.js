@@ -4,7 +4,9 @@ let selectedCategory = "All";
 
 
 // Get Lost Items
-fetch("http://127.0.0.1:5000/api/item")
+fetch("http://127.0.0.1:5000/api/item?type=lost",  {
+    credentials: "include"
+})
 .then(function(response) {
     return response.json();
 })
@@ -135,3 +137,30 @@ document.querySelectorAll(".filter").forEach(function(btn) {
     };
 
 });
+// LOGOUT FUNCTION
+function logout() {
+
+    fetch("http://127.0.0.1:5000/api/logout", {
+        method: "POST",
+        credentials: "include"
+    })
+
+    .then(function(response) {
+        if (!response.ok) {
+            throw new Error("Logout failed.");
+        }
+        return response.json();
+    })
+
+    .then(function(data) {
+        localStorage.removeItem("loggedInUser");
+        alert("Logout successful");
+        window.location.href = "Login.html";
+    })
+
+    .catch(function(error) {
+        console.log("Logout Error:", error);
+        alert("Unable to logout. Please try again.");
+    });
+
+}
