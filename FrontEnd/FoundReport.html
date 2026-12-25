@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Report Found Item</title>
+
+    <link rel="stylesheet" href="FoundReport.css">
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <h2>🔍 Smart Lost & Found</h2>
+    </div>
+
+    <nav>
+        <a href="Home.html">Home</a>
+        <a href="Dashboard.html">Dashboard</a>
+        <a href="LostItems.html">Lost Items</a>
+        <a href="FoundItems.html">Found Items</a>
+        <a href="Notifications.html">Notifications</a>
+        <a href="#" onclick="logout(); return false;">Logout</a>
+    </nav>
+</header>
+
+<div class="box">
+
+    <h1>Report Found Item</h1>
+
+    <form id="foundForm">
+
+        <label>Item Name</label>
+        <input type="text" id="itemName" required>
+
+        <label>Category</label>
+        <select id="category" required>
+            <option value="">Select Category</option>
+            <option value="ID Card">ID Card</option>
+            <option value="Books">Books</option>
+            <option value="Wallet">Wallet</option>
+            <option value="Bag">Bag</option>
+            <option value="Keys">Keys</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label>Location</label>
+        <input type="text" id="location"
+               placeholder="Ex: Near Library" required>
+
+        <label>Date Found</label>
+        <input type="date" id="foundDate" required>
+
+        <label>Description</label>
+        <textarea id="description" required></textarea>
+
+        <label>Upload Photo</label>
+        <input type="file" id="photo" accept="image/*">
+
+        <img id="preview" style="display:none;">
+
+        <h3>Select Location on Map</h3>
+
+        <button type="button" id="currentLocation">
+            Use My Location
+        </button>
+
+        <div id="map"></div>
+
+        <p id="coordinates">No location selected</p>
+
+        <button type="submit" class="submit-btn">
+            Submit
+        </button>
+
+    </form>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="FoundReport.js"></script>
+
+</body>
+</html>
