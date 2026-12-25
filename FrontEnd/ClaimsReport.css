@@ -1,0 +1,125 @@
+
+.report-filter,
+.report-summary,
+.report-table {
+    background: white;
+    padding: 22px;
+    margin: 20px 0;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.report-filter h3,
+.report-table h3 {
+    color: #09264e;
+    margin-bottom: 18px;
+}
+
+.filter-fields {
+    display: flex;
+    align-items: end;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.filter-fields div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filter-fields label {
+    font-weight: 600;
+}
+
+.filter-fields input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.filter-fields button {
+    padding: 11px 20px;
+    background: #287fd0;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.report-summary h3 {
+    color: #09264e;
+}
+
+.report-summary h2 {
+    color: #287fd0;
+    font-size: 30px;
+    margin-top: 10px;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.report-table table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+.report-table th,
+.report-table td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+.report-table th {
+    background: #09264e;
+    color: white;
+}
+
+.report-table tr:nth-child(even) {
+    background: #f5f8fc;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: #287fd0;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .filter-fields {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-fields button {
+        width: 100%;
+    }
+}
+
+.back-button {
+    display: inline-block;
+    margin: 18px 0 5px;
+    padding: 10px 20px;
+    background: #09264e;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.back-button:hover {
+    background: #287fd0;
+}
+
+#generateReport {
+    cursor: pointer;
+}

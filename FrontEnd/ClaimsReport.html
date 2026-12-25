@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Claims Report | Smart Lost & Found</title>
+
+    <link rel="stylesheet" href="Admin.css">
+    <link rel="stylesheet" href="ClaimsReport.css">
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <aside class="sidebar">
+
+        <h2>⌕ Smart Lost & Found</h2>
+        <p class="side-logo">ADMIN PANEL</p>
+
+        <nav class="side-menu">
+            <a href="Admin.html">📊 Dashboard</a>
+            <a href="Report.html" class="active">📋 Reports</a>
+            <a href="Matches.html">🤝 Matches</a>
+            <a href="Notifications.html">🔔 Notifications</a>
+        </nav>
+
+        <a href="Login.html" class="side-logout">🚪 Logout</a>
+
+    </aside>
+
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <h2>Claims Report</h2>
+                <p>View date-wise claims details</p>
+            </div>
+
+            <span class="admin-badge">👨‍💼 Admin</span>
+
+        </header>
+
+
+        <button type="button"
+                class="back-button"
+                onclick="window.location.href='Report.html'">
+            ← Back to Reports
+        </button>
+
+
+        <section class="report-filter">
+
+            <h3>Generate Claims Report</h3>
+
+            <div class="filter-fields">
+
+                <div>
+                    <label for="fromDate">From Date</label>
+                    <input type="date" id="fromDate">
+                </div>
+
+                <div>
+                    <label for="toDate">To Date</label>
+                    <input type="date" id="toDate">
+                </div>
+
+                <button type="button"
+                        id="generateReport"
+                        onclick="generateClaimsReport()">
+                    Generate Report
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <section class="report-summary">
+
+            <h3>Total Claims</h3>
+            <h2 id="totalClaims">0</h2>
+
+        </section>
+
+
+        <section class="report-table">
+
+            <h3>Claims Details</h3>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Claim ID</th>
+                            <th>Item Name</th>
+                            <th>Claimed By</th>
+                            <th>Claim Date</th>
+                            <th>Claim Description</th>
+                            <th>Claim Status</th>
+                            <th>Verified By</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="claimsTableBody">
+
+                        <tr>
+                            <td colspan="7">
+                                Generate report to view records
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="ClaimsReport.js"></script>
+
+</body>
+</html>
