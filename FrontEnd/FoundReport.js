@@ -4,9 +4,13 @@ let latitude = null;
 let longitude = null;
 let marker = null;
 
+// Set today's date and current time
+let now = new Date();
 
-// Set today's date
-document.getElementById("foundDate").valueAsDate = new Date();
+now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+
+document.getElementById("foundDate").value =
+    now.toISOString().slice(0, 16);
 
 
 // Pune City Boundary
