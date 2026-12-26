@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | Smart Lost & Found</title>
+    <link rel="stylesheet" href="Admin.css">
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- LEFT SIDEBAR -->
+    <div class="sidebar">
+
+        <div class="side-logo">
+            <span>
+                <h5>⌕ Smart Lost <br>&amp; Found</h5>
+            </span>
+
+            <p>ADMIN PANEL</p>
+        </div>
+
+        <nav class="side-menu">
+
+            <a href="Admin.html" class="active">
+                📊 Dashboard
+            </a>
+
+            <a href="Report.html">
+                📋 Reports
+            </a>
+
+            <a href="Matches.html">
+                🤝 Matches
+            </a>
+
+            <a href="Notifications.html">
+                🔔 Notifications
+            </a>
+
+        </nav>
+
+        <a href="Login.html" class="side-logout">
+            🚪 Logout
+        </a>
+
+    </div>
+
+
+    <!-- RIGHT MAIN -->
+    <main class="main">
+
+        <div class="topbar">
+
+            <div>
+                <h2>Welcome, Admin 👋</h2>
+                <p>Manage all lost &amp; found reports from here</p>
+            </div>
+
+            <div class="admin-badge">👨‍💼 Admin</div>
+
+        </div>
+
+
+        <!-- DASHBOARD CARDS -->
+        <div class="admin-stats">
+
+            <div class="a-card">
+                <span class="a-icon blue-bg">📋</span>
+
+                <div>
+                    <h3 id="totalReports">0</h3>
+                    <p>Total Reports</p>
+                    <small>All Lost &amp; Found Items</small>
+                </div>
+            </div>
+
+
+            <div class="a-card">
+                <span class="a-icon orange-bg">⏳</span>
+
+                <div>
+                    <h3 id="pendingClaims">0</h3>
+                    <p>Pending Review</p>
+                    <small>Needs action</small>
+                </div>
+            </div>
+
+
+            <div class="a-card">
+                <span class="a-icon green-bg">🤝</span>
+
+                <div>
+                    <h3 id="matchedItems">0</h3>
+                    <p>Matched</p>
+                    <small>Waiting for pickup</small>
+                </div>
+            </div>
+
+
+            <div class="a-card">
+                <span class="a-icon purple-bg">🎉</span>
+
+                <div>
+                    <h3 id="returnedItems">0</h3>
+                    <p>Returned</p>
+                    <small>Successfully done</small>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- FILTERS -->
+        <div class="filter-bar">
+
+            <button class="active"
+                onclick="filterReports('All', this)">
+                All Reports
+            </button>
+
+            <button onclick="filterReports('Lost', this)">
+                Lost
+            </button>
+
+            <button onclick="filterReports('Found', this)">
+                Found
+            </button>
+
+            <button onclick="filterReports('Pending', this)">
+                Pending
+            </button>
+
+        </div>
+
+
+        <!-- ALL LOST & FOUND REPORTS TABLE -->
+        <div class="admin-table-box" id="reportsSection">
+
+            <h3>All Lost &amp; Found Reports</h3>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Reported By</th>
+                        <th>Claimed By</th>
+                        <th>Type</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="itemsTableBody"></tbody>
+
+            </table>
+
+            <p id="msg" class="success"></p>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="Admin.js"></script>
+
+</body>
+</html>
