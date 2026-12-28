@@ -13,6 +13,8 @@ document.getElementById("claimForm").addEventListener("submit", function(event) 
 
     event.preventDefault();
 
+    let secretAnswer = document.getElementById("secret_answer").value.trim();
+
     let description = document.getElementById("claim_description").value.trim();
 
     let message = document.getElementById("message");
@@ -22,10 +24,18 @@ document.getElementById("claimForm").addEventListener("submit", function(event) 
         return;
     }
 
+    if (secretAnswer === "") {
+        message.style.color = "red";
+        message.innerText = "Please enter secret answer.";
+        return;
+    }
+
     if (description === "") {
+        message.style.color = "red";
         message.innerText = "Please enter claim description.";
         return;
     }
+
 
     // Send Claim to Flask Backend
     fetch("http://127.0.0.1:5000/api/claim", {
@@ -40,6 +50,7 @@ document.getElementById("claimForm").addEventListener("submit", function(event) 
 
         body: JSON.stringify({
             item_id: itemId,
+            secret_answer: secretAnswer,
             claim_description: description
         })
 
@@ -69,11 +80,11 @@ document.getElementById("claimForm").addEventListener("submit", function(event) 
 
             document.getElementById("claimForm").reset();
             document.getElementById("item_id").value = itemId;
+
         }
         else {
 
             message.style.color = "red";
-
             message.innerText = result.data.message;
 
         }
@@ -85,7 +96,6 @@ document.getElementById("claimForm").addEventListener("submit", function(event) 
         console.log("Claim Error:", error);
 
         message.style.color = "red";
-
         message.innerText = "Unable to connect to server.";
 
     });
