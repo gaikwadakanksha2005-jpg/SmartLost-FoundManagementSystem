@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Reports | Smart Lost & Found</title>
+
+    <link rel="stylesheet" href="Admin.css">
+    <link rel="stylesheet" href="Report.css">
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="side-logo">
+            <span>⌕</span>
+            <h3>Smart Lost & Found</h3>
+            <p>ADMIN PANEL</p>
+        </div>
+
+        <nav class="side-menu">
+            <a href="Admin.html">📊 Dashboard</a>
+            <a href="Report.html" class="active">📋 Reports</a>
+            <a href="Matches.html">🤝 Matches</a>
+            <a href="Notifications.html">🔔 Notifications</a>
+        </nav>
+
+        <a href="Login.html" class="side-logout">🚪 Logout</a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <h2>Admin Reports</h2>
+                <p>View and manage system reports</p>
+            </div>
+
+            <span class="admin-badge">👨‍💼 Admin</span>
+
+        </header>
+
+
+        <!-- REPORT CARDS -->
+        <section class="report-cards">
+
+            <!-- USERS -->
+            <div class="report-card" onclick="openUsersReport()">
+
+                <div class="report-icon">👥</div>
+
+                <div class="report-info">
+                    <h4>Total Users</h4>
+                    <p>Click to view user details →</p>
+                </div>
+
+            </div>
+
+
+            <!-- LOST ITEMS -->
+            <div class="report-card" onclick="openLostReport()">
+
+                <div class="report-icon">📦</div>
+
+                <div class="report-info">
+                    <h4>Total Lost Items</h4>
+                    <p>Click to view lost items report →</p>
+                </div>
+
+            </div>
+
+
+            <!-- FOUND ITEMS -->
+            <div class="report-card" onclick="openFoundReport()">
+
+                <div class="report-icon">🔍</div>
+
+                <div class="report-info">
+                    <h4>Total Found Items</h4>
+                    <p>Click to view found items report →</p>
+                </div>
+
+            </div>
+
+
+            <!-- CLAIMS -->
+            <div class="report-card" onclick="openClaimsReport()">
+
+                <div class="report-icon">📋</div>
+
+                <div class="report-info">
+                    <h4>Total Claims</h4>
+                    <p>Click to view claims report →</p>
+                </div>
+
+            </div>
+
+
+            <!-- MATCHES -->
+            <div class="report-card" onclick="openMatchesReport()">
+
+                <div class="report-icon">🤝</div>
+
+                <div class="report-info">
+                    <h4>Matched Items</h4>
+                    <p>Click to view matched items report →</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="Report.js"></script>
+
+</body>
+</html>
