@@ -1,3 +1,4 @@
+
 const API_URL = "http://127.0.0.1:5000";
 
 let claimsContainer = document.getElementById("claimsContainer");
@@ -71,11 +72,13 @@ fetch(`${API_URL}/api/my-claims`, {
         // CLAIM STATUS
         let status = document.createElement("span");
 
-        let claimStatus = (claim.item_status || claim.claim_status || "pending").toLowerCase();
+        // GET ACTUAL CLAIM STATUS FROM DATABASE
+        let claimStatus = (claim.claim_status || "pending").toLowerCase();
+
         status.className = "status";
 
         if (claimStatus == "pending") {
-            status.classList.add("pending");
+        status.classList.add("pending");
         }
         else if (claimStatus == "approved") {
             status.classList.add("approved");
@@ -83,10 +86,9 @@ fetch(`${API_URL}/api/my-claims`, {
         else if (claimStatus == "rejected") {
             status.classList.add("rejected");
         }
-        else {
+        else if (claimStatus == "returned") {
             status.classList.add("returned");
         }
-
         status.innerText = claimStatus.toUpperCase();
 
         top.appendChild(status);
@@ -208,6 +210,8 @@ function formatDate(dateString) {
     return day + "-" + month + "-" + year;
 
 }
+
+
 // LOGOUT FUNCTION
 function logout() {
 
