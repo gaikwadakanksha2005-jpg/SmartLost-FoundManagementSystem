@@ -1,7 +1,10 @@
 
 const API_URL = "http://127.0.0.1:5000/api/admin/claims-report";
 
+let reportGenerated = false;
 
+
+// GENERATE CLAIMS REPORT
 async function generateClaimsReport() {
 
     const fromDate = document.getElementById("fromDate").value;
@@ -10,13 +13,13 @@ async function generateClaimsReport() {
     const totalClaims = document.getElementById("totalClaims");
     const tableBody = document.getElementById("claimsTableBody");
 
-    // CHECK DATE
+    reportGenerated = false;
+
     if (!fromDate || !toDate) {
         alert("Please select From Date and To Date");
         return;
     }
 
-    // CHECK DATE RANGE
     if (fromDate > toDate) {
         alert("From Date cannot be after To Date");
         return;
@@ -39,13 +42,10 @@ async function generateClaimsReport() {
             return;
         }
 
-        // DISPLAY TOTAL CLAIMS
         totalClaims.innerText = data.total_records ?? 0;
 
-        // CLEAR OLD RECORDS
         tableBody.innerHTML = "";
 
-        // CHECK CLAIM RECORDS
         if (!data.claims || data.claims.length === 0) {
 
             tableBody.innerHTML = `
@@ -59,7 +59,6 @@ async function generateClaimsReport() {
             return;
         }
 
-        // DISPLAY CLAIM RECORDS
         data.claims.forEach(claim => {
 
             const row = document.createElement("tr");
@@ -93,6 +92,8 @@ async function generateClaimsReport() {
 
         });
 
+        reportGenerated = true;
+
         alert("Claims report generated successfully!");
 
     }
@@ -105,4 +106,18 @@ async function generateClaimsReport() {
 
     }
 
+}
+
+
+// PRINT CLAIMS REPORT
+function printClaimsReport() {
+
+    if (!reportGenerated) {
+
+        alert("Please generate a claims report before printing.");
+
+        return;
+    }
+
+    window.print();
 }
