@@ -53,15 +53,59 @@
 
         <label>Date Lost</label>
         <input type="datetime-local" id="lostDate" required>
-        
 
         <label>Description</label>
         <textarea id="description" required></textarea>
 
-        <label>Upload Photo</label>
-        <input type="file" id="photo" accept="image/*">
 
-        <img id="preview" style="display:none; max-width:200px;">
+        <!-- SECRET QUESTION -->
+        <label>Secret Question</label>
+
+        <select id="secretQuestion" required>
+
+            <option value="">Select Secret Question</option>
+
+            <option value="What is the special mark on your item?">
+                What is the special mark on your item?
+            </option>
+
+            <option value="What is attached to your item?">
+                What is attached to your item?
+            </option>
+
+            <option value="What is the colour of a specific part of your item?">
+                What is the colour of a specific part of your item?
+            </option>
+
+            <option value="What is kept inside your item?">
+                What is kept inside your item?
+            </option>
+
+            <option value="What makes your item unique?">
+                What makes your item unique?
+            </option>
+
+        </select>
+
+
+        <label>Secret Answer</label>
+
+        <input type="text"
+               id="secretAnswer"
+               placeholder="Enter your secret answer"
+               required>
+
+
+        <!-- PHOTO OPTIONAL -->
+        <label>Upload Photo (Optional)</label>
+
+        <input type="file"
+               id="photo"
+               accept="image/*">
+
+        <img id="preview"
+             style="display:none; max-width:200px;">
+
 
         <h3>Select Location on Map</h3>
 
@@ -73,7 +117,9 @@
 
         <p id="coordinates">No location selected</p>
 
-        <button type="submit" class="submit-btn" id="submitBtn">
+        <button type="submit"
+                class="submit-btn"
+                id="submitBtn">
             Submit
         </button>
 
