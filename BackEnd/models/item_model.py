@@ -3,6 +3,7 @@ from config.db_config import get_db
 
 
 # ADD LOST OR FOUND ITEM
+# ADD LOST OR FOUND ITEM
 def add_item(data):
 
     connection = get_db()
@@ -11,8 +12,9 @@ def add_item(data):
     query = """
         INSERT INTO item
         (user_id, type, name, category, description,
-         location, `date`, image, latitude, longitude)
-        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+         location, `date`, image, latitude, longitude,
+         secret_question, secret_answer)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
     """
 
     values = (
@@ -25,7 +27,9 @@ def add_item(data):
         data['date'],
         data['image'],
         data['latitude'],
-        data['longitude']
+        data['longitude'],
+        data.get('secret_question'),
+        data.get('secret_answer')
     )
 
     cursor.execute(query, values)
@@ -147,8 +151,6 @@ def get_claim_user_id(claim_id):
 
 
 # GET LOGGED-IN STUDENT DASHBOARD ITEMS
-
-# GET DASHBOARD ITEMS
 def get_student_dashboard_items(user_id):
 
     connection = get_db()
@@ -164,32 +166,32 @@ def get_student_dashboard_items(user_id):
     cursor.execute(student_query, (user_id,))
     student = cursor.fetchone()
 
-    # GET LATEST 3 LOST ITEMS FROM ALL STUDENTS
+    # GET LATEST 3 LOST ITEMS OF LOGGED-IN STUDENT
     lost_query = """
         SELECT item_id, user_id, name, category, location,
                DATE_FORMAT(`date`, '%Y-%m-%d') AS date,
                description, image, status
         FROM item
-        WHERE type = 'lost'
+        WHERE type = 'lost' AND user_id = %s
         ORDER BY item_id DESC
         LIMIT 3
     """
 
-    cursor.execute(lost_query)
+    cursor.execute(lost_query, (user_id,))
     lost_items = cursor.fetchall()
 
-    # GET LATEST 3 FOUND ITEMS FROM ALL STUDENTS
+    # GET LATEST 3 FOUND ITEMS OF LOGGED-IN STUDENT
     found_query = """
         SELECT item_id, user_id, name, category, location,
                DATE_FORMAT(`date`, '%Y-%m-%d') AS date,
                description, image, status
         FROM item
-        WHERE type = 'found'
+        WHERE type = 'found' AND user_id = %s
         ORDER BY item_id DESC
         LIMIT 3
     """
 
-    cursor.execute(found_query)
+    cursor.execute(found_query, (user_id,))
     found_items = cursor.fetchall()
 
     # GET LOGGED-IN STUDENT TOTAL COUNTS
