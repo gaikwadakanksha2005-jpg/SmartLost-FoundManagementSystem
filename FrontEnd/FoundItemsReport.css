@@ -1,0 +1,278 @@
+
+/* REPORT SECTIONS */
+.report-filter,
+.report-summary,
+.report-table {
+    background: white;
+    padding: 22px;
+    margin: 20px 0;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+
+/* HEADINGS */
+.report-filter h3,
+.report-table h3 {
+    color: #09264e;
+    margin-bottom: 18px;
+}
+
+
+/* FILTER SECTION */
+.filter-fields {
+    display: flex;
+    align-items: end;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.filter-fields div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filter-fields label {
+    font-weight: 600;
+}
+
+.filter-fields input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+
+/* GENERATE REPORT BUTTON */
+.filter-fields button {
+    padding: 11px 20px;
+    background: #287fd0;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.filter-fields button:hover {
+    background: #09264e;
+}
+
+
+/* SUMMARY */
+.report-summary h3 {
+    color: #09264e;
+}
+
+.report-summary h2 {
+    color: #287fd0;
+    font-size: 30px;
+    margin-top: 10px;
+}
+
+
+/* TABLE */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.report-table table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+.report-table th,
+.report-table td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+.report-table th {
+    background: #09264e;
+    color: white;
+}
+
+.report-table tr:nth-child(even) {
+    background: #f5f8fc;
+}
+
+
+/* BACK TO REPORTS BUTTON */
+.back-button {
+    display: inline-block;
+    margin: 18px 10px 20px 0;
+    padding: 11px 22px;
+    background: #2463e8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.back-button:hover {
+    background: #1d55d0;
+}
+
+
+/* PRINT REPORT BUTTON */
+.print-btn {
+    display: inline-block;
+    background: #2880cf;
+    color: white;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 10px 0 20px 0;
+    transition: 0.3s;
+}
+
+.print-btn:hover {
+    background: #206eaf;
+}
+
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 600px) {
+
+    .filter-fields {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-fields button {
+        width: 100%;
+    }
+}
+
+
+/* PRINT REPORT - SAME AS LOST ITEMS REPORT */
+@media print {
+
+    @page {
+        size: A4 landscape;
+        margin: 12mm;
+    }
+
+    body {
+        background: white !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* HIDE SIDEBAR AND BUTTONS */
+    .sidebar,
+    .back-button,
+    .back-link,
+    .print-btn,
+    .report-filter,
+    .admin-badge {
+        display: none !important;
+    }
+
+    .admin-layout {
+        display: block !important;
+        width: 100% !important;
+        min-height: auto !important;
+    }
+
+    .main {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white !important;
+    }
+
+    /* REPORT HEADING */
+    .topbar {
+        display: block !important;
+        width: 100% !important;
+        text-align: center !important;
+        background: white !important;
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 0 20px 0 !important;
+        padding: 10px !important;
+    }
+
+    .topbar h2 {
+        text-align: center !important;
+        font-size: 25px !important;
+        color: #09264e !important;
+    }
+
+    .topbar p {
+        text-align: center !important;
+        color: #555 !important;
+    }
+
+    /* TOTAL FOUND ITEMS */
+    .report-summary {
+        width: 100% !important;
+        margin: 15px 0 !important;
+        padding: 15px !important;
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+        border-radius: 12px !important;
+        background: white !important;
+        break-inside: avoid;
+    }
+
+    /* FOUND ITEMS DETAILS */
+    .report-table {
+        width: 100% !important;
+        margin-top: 15px !important;
+        padding: 15px !important;
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+        border-radius: 12px !important;
+        background: white !important;
+    }
+
+    .report-table h3 {
+        color: #09264e !important;
+    }
+
+    /* TABLE */
+    .table-container {
+        width: 100% !important;
+        overflow: visible !important;
+    }
+
+    .report-table table {
+        width: 100% !important;
+        min-width: 0 !important;
+        border-collapse: collapse !important;
+    }
+
+    .report-table th,
+    .report-table td {
+        border: 1px solid #ccc !important;
+        padding: 8px !important;
+        color: black !important;
+        font-size: 10px !important;
+        overflow-wrap: anywhere;
+    }
+
+    .report-table th {
+        background: #e5e5e5 !important;
+        color: black !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    tr {
+        break-inside: avoid;
+    }
+}
