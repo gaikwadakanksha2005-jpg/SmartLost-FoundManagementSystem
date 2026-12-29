@@ -1,0 +1,251 @@
+
+/* USERS REPORT LAYOUT */
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+}
+
+.admin-layout {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.admin-layout .sidebar {
+    width: 230px;
+    min-width: 230px;
+    flex: 0 0 230px;
+    min-height: 100vh;
+    height: auto;
+    box-sizing: border-box;
+}
+
+.admin-layout .main {
+    flex: 1;
+    min-width: 0;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+/* TOPBAR */
+
+.admin-layout .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.admin-layout .topbar h2 {
+    color: #09264e;
+    margin: 0;
+}
+
+/* BACK BUTTON */
+
+.back-btn {
+    margin-top: 20px;
+    padding: 10px 18px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.back-btn:hover {
+    background: #0f172a;
+}
+
+/* REPORT FILTER */
+
+.report-filter {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-top: 22px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.report-filter h3 {
+    color: #09264e;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.date-fields {
+    display: flex;
+    align-items: end;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.date-input {
+    flex: 1;
+    min-width: 180px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.date-input label {
+    font-size: 14px;
+    color: #333;
+}
+
+.date-input input {
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.date-fields button {
+    padding: 11px 22px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.date-fields button:hover {
+    background: #0f172a;
+}
+
+/* TOTAL USERS */
+
+.report-summary {
+    background: white;
+    padding: 20px;
+    margin-top: 22px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.report-summary p {
+    color: grey;
+    margin: 0 0 8px;
+}
+
+.report-summary h2 {
+    color: #09264e;
+    font-size: 30px;
+    margin: 0;
+}
+
+.summary-icon {
+    font-size: 30px;
+    background: #EDF4FF;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+/* USERS TABLE */
+
+.report-table-container {
+    background: white;
+    padding: 20px;
+    margin-top: 22px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.report-table-container h3 {
+    color: #09264e;
+    margin-top: 0;
+}
+
+.table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.report-table-container table {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: collapse;
+}
+
+.report-table-container th {
+    background: #0f172a;
+    color: white;
+    padding: 13px 10px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.report-table-container td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.report-table-container tbody tr:hover {
+    background: #EDF4FF;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    .admin-layout {
+        flex-direction: column;
+    }
+
+    .admin-layout .sidebar {
+        width: 100%;
+        min-width: 100%;
+        min-height: auto;
+        flex: none;
+    }
+
+    .admin-layout .main {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .date-fields {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .date-input {
+        width: 100%;
+    }
+
+}
+/* PRINT REPORT BUTTON */
+.print-btn {
+    background: #287fd0;
+    color: white;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 10px 0 20px 10px;
+    transition: 0.3s;
+}
+
+.print-btn:hover {
+    background: #09264e;
+    transform: translateY(-2px);
+}
+
+/* HIDE PRINT BUTTON WHILE PRINTING */
+@media print {
+    .print-btn {
+        display: none !important;
+    }
+}

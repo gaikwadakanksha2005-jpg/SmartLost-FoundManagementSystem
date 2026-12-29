@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Users Report | Smart Lost & Found</title>
+
+    <link rel="stylesheet" href="Admin.css">
+    <link rel="stylesheet" href="UsersReport.css">
+
+    <style>
+        @media print {
+
+            body {
+                background: white !important;
+            }
+
+            .sidebar,
+            .back-btn,
+            .report-filter,
+            .print-btn,
+            .admin-badge,
+            .summary-icon {
+                display: none !important;
+            }
+
+            .admin-layout {
+                display: block !important;
+                width: 100% !important;
+            }
+
+            .main {
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 10px !important;
+                background: white !important;
+            }
+
+            .topbar {
+                margin-bottom: 20px !important;
+            }
+
+            .report-summary,
+            .report-table-container {
+                width: 100% !important;
+                box-shadow: none !important;
+                border: 1px solid #ddd !important;
+                break-inside: avoid;
+            }
+
+            .table-scroll {
+                overflow: visible !important;
+                width: 100% !important;
+            }
+
+            table {
+                width: 100% !important;
+                border-collapse: collapse !important;
+            }
+
+            th, td {
+                border: 1px solid #ddd !important;
+                padding: 8px !important;
+                color: black !important;
+                font-size: 11px !important;
+            }
+
+            thead {
+                display: table-header-group;
+            }
+
+            tr {
+                break-inside: avoid;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="side-logo">
+            <span>⌕</span>
+            <h3>Smart Lost & Found</h3>
+            <p>ADMIN PANEL</p>
+        </div>
+
+        <nav class="side-menu">
+            <a href="Admin.html">📊 Dashboard</a>
+            <a href="Report.html" class="active">📋 Reports</a>
+            <a href="Matches.html">🤝 Matches</a>
+            <a href="Notifications.html">🔔 Notifications</a>
+        </nav>
+
+        <a href="Login.html" class="side-logout">🚪 Logout</a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <h2>Users Report</h2>
+                <p>View registered users details</p>
+            </div>
+
+            <span class="admin-badge">👨‍💼 Admin</span>
+
+        </header>
+
+
+        <!-- BACK AND PRINT BUTTONS -->
+        <button class="back-btn"
+                onclick="window.location.href='Report.html'">
+            ← Back to Reports
+        </button>
+
+        <button type="button" class="print-btn"
+                onclick="printUsersReport()">
+            🖨 Print Report
+        </button>
+
+
+        <!-- DATE FILTER -->
+        <section class="report-filter">
+
+            <h3>Generate Users Report</h3>
+
+            <div class="date-fields">
+
+                <div class="date-input">
+                    <label for="fromDate">From Date</label>
+                    <input type="date" id="fromDate">
+                </div>
+
+                <div class="date-input">
+                    <label for="toDate">To Date</label>
+                    <input type="date" id="toDate">
+                </div>
+
+                <button type="button" id="generateReport">
+                    Generate Report
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- TOTAL USERS -->
+        <section class="report-summary">
+
+            <div>
+                <p>Total Users</p>
+                <h2 id="totalUsers">0</h2>
+            </div>
+
+            <div class="summary-icon">👥</div>
+
+        </section>
+
+
+        <!-- USERS DETAILS -->
+        <section class="report-table-container">
+
+            <h3>Users Details</h3>
+
+            <div class="table-scroll">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Role</th>
+                            <th>Class</th>
+                            <th>Division</th>
+                            <th>Roll No</th>
+                            <th>Registration Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="usersTableBody">
+
+                        <tr>
+                            <td colspan="9">
+                                Select dates and generate report.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="UsersReport.js"></script>
+
+</body>
+</html>
