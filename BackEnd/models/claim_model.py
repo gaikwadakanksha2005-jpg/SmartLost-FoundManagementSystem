@@ -4,48 +4,111 @@ from models.item_status_model import add_status_history
 
 
 # ADD CLAIM
-def add_claim(user_id, item_id, description):
+def add_claim(user_id, item_id, description, secret_answer):
 
     connection = get_db()
     cursor = connection.cursor(dictionary=True)
 
-    query = """
-        SELECT user_id
-        FROM item
-        WHERE item_id = %s AND type = 'found'
-    """
+    try:
 
-    cursor.execute(query, (item_id,))
-    item = cursor.fetchone()
+        # CHECK FOUND ITEM
+        query = """
+            SELECT user_id, status
+            FROM item
+            WHERE item_id = %s AND type = 'found'
+        """
 
-    if item is None:
+        cursor.execute(query, (item_id,))
+        item = cursor.fetchone()
+
+        if item is None:
+            return {"status": "not_found"}
+
+        if item['user_id'] == user_id:
+            return {"status": "own_item"}
+
+        if item['status'] == 'Returned':
+            return {"status": "already_returned"}
+
+        # GET RELATED LOST ITEM SECRET ANSWER
+        query = """
+            SELECT
+                l.secret_question,
+                l.secret_answer
+            FROM item_matches m
+            JOIN item l
+            ON m.lost_item_id = l.item_id
+            WHERE m.found_item_id = %s
+            AND m.match_status = 'confirmed'
+            LIMIT 1
+        """
+
+        cursor.execute(query, (item_id,))
+        lost_item = cursor.fetchone()
+
+        if lost_item is None:
+            return {"status": "no_match"}
+
+        # VERIFY SECRET ANSWER
+        correct_answer = (lost_item['secret_answer'] or '').strip().lower()
+        entered_answer = secret_answer.strip().lower()
+
+        if not correct_answer or entered_answer != correct_answer:
+            return {"status": "wrong_answer"}
+
+        # INSERT CLAIM
+        insert_query = """
+            INSERT INTO claim
+            (user_id, item_id, claim_description, secret_answer)
+            VALUES (%s, %s, %s, %s)
+        """
+
+        cursor.execute(
+            insert_query,
+            (user_id, item_id, description, secret_answer)
+        )
+
+        connection.commit()
+
+        return {
+            "status": "success",
+            "claim_id": cursor.lastrowid
+        }
+
+    except Exception:
+        connection.rollback()
+        raise
+
+    finally:
         cursor.close()
         connection.close()
-        return {"status": "not_found"}
 
-    if item['user_id'] == user_id:
+
+# GET SECRET QUESTION FOR CLAIM FORM
+def get_claim_secret_question(item_id):
+
+    connection = get_db()
+    cursor = connection.cursor(dictionary=True)
+
+    try:
+
+        query = """
+            SELECT l.secret_question
+            FROM item_matches m
+            JOIN item l
+            ON m.lost_item_id = l.item_id
+            WHERE m.found_item_id = %s
+            AND m.match_status = 'confirmed'
+            LIMIT 1
+        """
+
+        cursor.execute(query, (item_id,))
+
+        return cursor.fetchone()
+
+    finally:
         cursor.close()
         connection.close()
-        return {"status": "own_item"}
-
-    insert_query = """
-        INSERT INTO claim
-        (user_id, item_id, claim_description)
-        VALUES (%s, %s, %s)
-    """
-
-    cursor.execute(insert_query, (user_id, item_id, description))
-
-    connection.commit()
-    claim_id = cursor.lastrowid
-
-    cursor.close()
-    connection.close()
-
-    return {
-        "status": "success",
-        "claim_id": claim_id
-    }
 
 
 # GET CLAIMS OF LOGGED-IN STUDENT
@@ -56,7 +119,6 @@ def get_my_claims(user_id):
 
     try:
 
-        
         query = """
             SELECT
                 c.claim_id,
@@ -79,12 +141,10 @@ def get_my_claims(user_id):
         """
 
         cursor.execute(query, (user_id,))
-        claims = cursor.fetchall()
 
-        return claims
+        return cursor.fetchall()
 
     finally:
-
         cursor.close()
         connection.close()
 
@@ -109,6 +169,7 @@ def get_all_claims():
                 i.category,
                 i.location,
                 i.image,
+                i.status AS item_status,
                 u.name AS student_name
             FROM claim c
             INNER JOIN item i
@@ -120,12 +181,10 @@ def get_all_claims():
         """
 
         cursor.execute(query)
-        claims = cursor.fetchall()
 
-        return claims
+        return cursor.fetchall()
 
     finally:
-
         cursor.close()
         connection.close()
 
@@ -158,17 +217,56 @@ def get_approved_claims():
             INNER JOIN `user` u
             ON c.user_id = u.user_id
             WHERE c.claim_status = 'approved'
-            AND i.status != 'Returned'
             ORDER BY c.claim_date DESC
         """
 
         cursor.execute(query)
-        claims = cursor.fetchall()
 
-        return claims
+        return cursor.fetchall()
 
     finally:
+        cursor.close()
+        connection.close()
 
+
+# GET COMPLETE CLAIM HISTORY FOR ADMIN
+def get_all_claim_history():
+
+    connection = get_db()
+    cursor = connection.cursor(dictionary=True)
+
+    try:
+
+        query = """
+            SELECT
+                c.claim_id,
+                c.user_id,
+                c.item_id,
+                c.claim_date,
+                c.claim_description,
+                c.claim_status,
+                c.verified_by_user_id,
+                i.name AS item_name,
+                i.category,
+                i.location,
+                i.status AS item_status,
+                u.name AS student_name,
+                admin.name AS admin_name
+            FROM claim c
+            INNER JOIN item i
+            ON c.item_id = i.item_id
+            INNER JOIN `user` u
+            ON c.user_id = u.user_id
+            LEFT JOIN `user` admin
+            ON c.verified_by_user_id = admin.user_id
+            ORDER BY c.claim_date DESC
+        """
+
+        cursor.execute(query)
+
+        return cursor.fetchall()
+
+    finally:
         cursor.close()
         connection.close()
 
@@ -183,10 +281,13 @@ def approve_claim(claim_id, admin_id):
 
         # CHECK PENDING CLAIM
         query = """
-            SELECT claim_id
-            FROM claim
-            WHERE claim_id = %s
-            AND claim_status = 'pending'
+            SELECT c.item_id, i.status
+            FROM claim c
+            INNER JOIN item i
+            ON c.item_id = i.item_id
+            WHERE c.claim_id = %s
+            AND c.claim_status = 'pending'
+            AND i.type = 'found'
         """
 
         cursor.execute(query, (claim_id,))
@@ -195,7 +296,27 @@ def approve_claim(claim_id, admin_id):
         if result is None:
             return 0
 
-        # UPDATE ONLY CLAIM STATUS
+        item_id = result[0]
+        item_status = result[1]
+
+        if item_status == 'Returned':
+            return 0
+
+        # CHECK ANOTHER APPROVED CLAIM
+        query = """
+            SELECT claim_id
+            FROM claim
+            WHERE item_id = %s
+            AND claim_status = 'approved'
+            AND claim_id != %s
+        """
+
+        cursor.execute(query, (item_id, claim_id))
+
+        if cursor.fetchone():
+            return 0
+
+        # APPROVE CLAIM
         query = """
             UPDATE claim
             SET claim_status = 'approved',
@@ -216,7 +337,6 @@ def approve_claim(claim_id, admin_id):
         raise
 
     finally:
-
         cursor.close()
         connection.close()
 
@@ -251,7 +371,6 @@ def complete_handover(claim_id, admin_id):
         found_item_id = result[0]
         found_old_status = result[1]
 
-        # CHECK WHETHER ALREADY RETURNED
         if found_old_status == 'Returned':
             return 0
 
@@ -304,7 +423,6 @@ def complete_handover(claim_id, admin_id):
                     (lost_item_id,)
                 )
 
-                # SAVE LOST ITEM HISTORY
                 add_status_history(
                     cursor,
                     lost_item_id,
@@ -313,6 +431,17 @@ def complete_handover(claim_id, admin_id):
                     admin_id,
                     'Related item handover completed by admin'
                 )
+
+        # UPDATE CLAIM STATUS
+        cursor.execute(
+            """
+            UPDATE claim
+            SET claim_status = 'returned'
+            WHERE claim_id = %s
+            AND claim_status = 'approved'
+            """,
+            (claim_id,)
+        )
 
         connection.commit()
 
@@ -324,7 +453,6 @@ def complete_handover(claim_id, admin_id):
         raise
 
     finally:
-
         cursor.close()
         connection.close()
 
@@ -357,7 +485,6 @@ def reject_claim(claim_id, admin_id):
         raise
 
     finally:
-
         cursor.close()
         connection.close()
 
@@ -385,6 +512,6 @@ def get_claim_user_id(claim_id):
         return None
 
     finally:
-
         cursor.close()
         connection.close()
+
