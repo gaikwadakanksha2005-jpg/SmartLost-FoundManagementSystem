@@ -3,7 +3,7 @@ from config.db_config import get_db
 from models.item_status_model import add_status_history
 
 
-# FIND POSSIBLE MATCHES
+    # FIND POSSIBLE MATCHES
 def create_matches():
 
     connection = get_db()
@@ -49,8 +49,8 @@ def create_matches():
 
                 insert_query = """
                     INSERT INTO item_matches
-                    (lost_item_id, found_item_id, match_status)
-                    VALUES (%s, %s, 'suggested')
+                    (lost_item_id, found_item_id, match_date, match_status)
+                    VALUES (%s, %s, NOW(), 'suggested')
                 """
 
                 cursor.execute(insert_query, (
@@ -69,7 +69,6 @@ def create_matches():
 
         cursor.close()
         connection.close()
-
 
 # GET ALL MATCHES - ADMIN
 def get_all_matches():
