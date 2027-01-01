@@ -1,11 +1,20 @@
-body{
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f4f8ff;
-  color: #19385f;
+
+/* MATCHES PAGE CSS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-/* Navbar */
+body {
+    font-family: Arial, sans-serif;
+    background: #EDF4FF;
+    color: #19385f;
+}
+
+/* NAVBAR */
+
 header {
     min-height: 60px;
     background: white;
@@ -26,7 +35,7 @@ header h2 {
 nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 25px;
+    gap: 20px;
 }
 
 nav a {
@@ -41,87 +50,148 @@ nav a.active {
     color: #287fd0;
 }
 
-@media (max-width: 900px) {
-    header {
-        padding: 12px 4%;
-    }
+/* MAIN CONTAINER */
 
-    nav {
-        gap: 15px;
-    }
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 25px;
 }
 
-.container{
-  width: 90%;
-  max-width: 800px;
-  margin: 20px auto;
+.container h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+    color: #19385f;
 }
-.grey{
-  color: #78889d;
+
+.subtitle {
+    color: #718096;
+    margin-bottom: 15px;
 }
-.match-card{
-  background: white;
-  padding: 20px;
-  border-radius: 12px;
-  margin-top: 15px;
-  border-left: 5px solid #169b7a;
-}
-.match-top{
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.match-badge{
-  background: #169b7a;
-  color: white;
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-weight: bold;
-  font-size: 13px;
-}
-.match-badge.blue{
-  background: #287fd0;
-}
-.actions{
-  display: flex;
-  gap: 8px;
-  margin-top: 12px;
-}
-.green-btn{
-  background: #169b7a;
-  color: white;
-  border: none;
-  padding: 11px 18px;
-  border-radius: 8px;
-  font-weight: bold;
-  cursor: pointer;
-}
-.white-btn{
-  background: white;
-  border: 1px solid #ccc;
-  padding: 11px 18px;
-  border-radius: 8px;
-  font-weight: bold;
-  cursor: pointer;
-}
-@media(max-width: 700px){
-  .navbar{
-    flex-direction: column;
-    gap: 10px;
-  }
-}
+
 .match-count {
     color: #19385f;
     margin-bottom: 20px;
+    font-weight: bold;
 }
+
+/* MATCH CARD */
+
+.match-card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border-left: 4px solid #287fd0;
+}
+
+/* MATCH STATUS BADGE */
+
+.match-top {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.match-badge {
+    display: inline-block;
+    background: #287fd0;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.match-badge.blue {
+    background: #f0f7ff;
+    color: #287fd0;
+}
+
+/* MATCHING ITEM HEADING */
+
+.match-card h3 {
+    color: #19385f;
+    font-size: 18px;
+    margin: 8px 0 15px;
+}
+
+/* ITEM DETAILS */
 
 .match-card h4 {
     color: #19385f;
-    margin-top: 18px;
+    margin-top: 15px;
     margin-bottom: 8px;
+    font-size: 15px;
 }
 
 .match-card p {
     white-space: pre-line;
     line-height: 1.8;
+    color: #52647b;
+    margin-bottom: 5px;
+}
+
+.grey {
+    color: #718096;
+}
+
+/* BUTTON AREA */
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* VIEW MATCHED ITEM BUTTON */
+
+.green-btn {
+    background: #287fd0;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.green-btn:hover {
+    background: #19385f;
+}
+
+/* WHITE BUTTON */
+
+.white-btn {
+    background: white;
+    color: #19385f;
+    border: 1px solid #287fd0;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.white-btn:hover {
+    background: #f0f7ff;
+    color: #287fd0;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    header {
+        padding: 12px 4%;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    .container {
+        margin: 20px auto;
+    }
 }

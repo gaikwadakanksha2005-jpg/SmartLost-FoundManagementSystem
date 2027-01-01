@@ -13,34 +13,41 @@
 
 <body>
 
-    <div class="navbar">
+    <!-- NAVBAR -->
+    <header>
 
-        <h2>⌕ Smart Lost & Found</h2>
+        <h2>🔍 Smart Lost & Found</h2>
 
-        <div>
+        <nav>
             <a href="Dashboard.html">Dashboard</a>
             <a href="LostItems.html">Lost Items</a>
             <a href="FoundItems.html">Found Items</a>
-            <a href="Notifications.html">Notifications</a>
+            <a href="Notifications.html">🔔Notifications</a>
             <a href="Login.html">Logout</a>
-        </div>
+        </nav>
 
-    </div>
+    </header>
 
 
+    <!-- MAIN CONTAINER -->
     <div class="container">
 
         <h1>Item QR Codes</h1>
 
-        <p>View and download QR codes for your reported items.</p>
+        <p class="subtitle">
+            View and download QR codes for your reported items.
+        </p>
 
+
+        <!-- QR CODE LIST -->
         <div id="qrList">
+
             <p>Loading QR Codes...</p>
+
         </div>
 
 
         <!-- QR IMAGE UPLOAD AND SCAN -->
-
         <div class="qr-scanner">
 
             <h2>Scan QR Code</h2>
@@ -70,6 +77,7 @@
     <!-- QR DECODING LIBRARY -->
     <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 
+    <!-- JAVASCRIPT -->
     <script src="QR.js"></script>
 
 </body>

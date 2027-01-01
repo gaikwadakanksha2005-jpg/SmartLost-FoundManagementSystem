@@ -1,95 +1,99 @@
 
+/* ITEM DETAILS PAGE CSS */
+
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
 body {
-    margin: 0;
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: linear-gradient(180deg, #eaf3ff 0%, #f4f8ff 100%);
+    font-family: Arial, sans-serif;
+    background: #edf4ff;
     color: #19385f;
 }
 
-/* Navbar */
+/* NAVBAR - SAME AS LOGIN PAGE */
+
 .navbar {
+    min-height: 60px;
     background: white;
-    padding: 14px 35px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-    position: sticky;
-    top: 0;
-    z-index: 10;
+    padding: 10px 7%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    gap: 12px;
 }
 
-.navbar h3 {
+.navbar h2 {
+    color: #19385f;
+    font-size: 21px;
+    font-weight: bold;
     margin: 0;
-    color: #287fd0;
-    font-size: 22px;
+    white-space: nowrap;
+}
+
+.navbar div {
+    display: flex;
+    gap: 25px;
+    align-items: center;
 }
 
 .navbar a {
-    margin-left: 20px;
     text-decoration: none;
     color: #52647b;
-    font-weight: 600;
-}
-
-.navbar a:hover {
-    color: #287fd0;
-}
-
-/* Back Link */
-.back-link {
-    display: block;
-    width: 88%;
-    max-width: 1000px;
-    margin: 18px auto 12px;
-    text-decoration: none;
-    color: #287fd0;
+    font-size: 14px;
     font-weight: bold;
-    font-size: 15px;
 }
 
-/* Main Card */
+.navbar a:hover,
+.navbar a.active {
+    color: #287fd0;
+}
+
+/* MAIN BOX */
+
 .box {
     background: white;
     width: 88%;
-    max-width: 1000px;
-    margin: 12px auto 25px;
-    padding: 25px;
+    max-width: 1200px;
+    margin: 20px auto 30px;
+    padding: 30px;
     border-radius: 18px;
-    box-shadow: 0 10px 30px rgba(40,127,208,0.12);
+    box-shadow: 0 8px 25px rgba(40, 127, 208, 0.10);
 }
 
-/* Image and Details Layout */
+/* IMAGE AND DETAILS LAYOUT */
+
 #details {
     display: flex;
     flex-direction: row;
     align-items: flex-start;
-    gap: 28px;
+    gap: 30px;
     width: 100%;
 }
 
-/* Item Image */
+/* ITEM IMAGE */
+
 .top-img {
     width: 38%;
-    height: 300px;
+    height: 340px;
     flex-shrink: 0;
     object-fit: contain;
     background: #f4f8ff;
     border-radius: 14px;
     padding: 10px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+    transition: 0.3s;
 }
 
 .top-img:hover {
     transform: scale(1.02);
-    transition: 0.3s;
 }
 
-/* Item Information */
+/* ITEM INFORMATION */
+
 .details {
     flex: 1;
     width: auto;
@@ -97,18 +101,20 @@ body {
 }
 
 .details h1 {
-    margin: 8px 0;
+    margin: 10px 0;
     font-size: 28px;
     font-weight: 800;
     color: #19385f;
 }
 
 .details p {
-    margin: 9px 0;
-    line-height: 1.5;
+    margin: 10px 0;
+    line-height: 1.6;
+    font-size: 15px;
 }
 
-/* Item Type */
+/* ITEM TYPE */
+
 .tag {
     background: #e0f2fe;
     color: #0369a1;
@@ -120,7 +126,8 @@ body {
     letter-spacing: 0.5px;
 }
 
-/* Status */
+/* STATUS */
+
 .status-pill {
     background: #fff3cd;
     color: #9a6a00;
@@ -131,89 +138,63 @@ body {
     font-size: 12px;
 }
 
-/* Grey Text */
+/* GREY TEXT */
+
 .grey {
     color: #78889d;
 }
 
-/* Category and Status */
+/* CATEGORY AND STATUS */
+
 .info-row {
     display: flex;
     flex-wrap: wrap;
     gap: 20px;
+    align-items: center;
     background: #f4f8ff;
-    padding: 12px 15px;
+    padding: 14px 18px;
     border-radius: 10px;
-    margin: 12px 0;
+    margin: 15px 0;
 }
 
 .info-row p {
     margin: 5px 0;
 }
 
-/* Back Button */
-.white-btn {
-    background: white;
-    border: 1.5px solid #d5dce5;
-    padding: 11px 23px;
-    border-radius: 9px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 12px;
-}
+/* CLAIM BUTTON */
 
-.white-btn:hover {
-    border-color: #287fd0;
-    color: #287fd0;
-}
-
-/* Mobile Responsive */
-@media(max-width: 700px) {
-
-    .navbar {
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    .navbar a {
-        margin: 5px;
-    }
-
-    .box {
-        width: 92%;
-        padding: 18px;
-    }
-
-    #details {
-        flex-direction: column;
-        gap: 18px;
-    }
-
-    .top-img {
-        width: 100%;
-        height: 230px;
-    }
-
-    .details {
-        width: 100%;
-    }
-
-    .details h1 {
-        font-size: 25px;
-    }
-
-}
 .claim-btn {
     background: #09264e;
     color: white;
     padding: 12px 25px;
     border: none;
-    border-radius: 6px;
+    border-radius: 7px;
     cursor: pointer;
     margin-right: 10px;
+    margin-top: 15px;
     font-size: 15px;
+    font-weight: bold;
 }
 
 .claim-btn:hover {
     background: #16477e;
+}
+
+/* BACK BUTTON */
+
+.white-btn {
+    background: white;
+    color: #19385f;
+    border: 1.5px solid #d5dce5;
+    padding: 11px 23px;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    font-size: 15px;
+}
+
+.white-btn:hover {
+    border-color: #287fd0;
+    color: #287fd0;
 }

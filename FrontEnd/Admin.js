@@ -1,7 +1,6 @@
 
 const API_URL = "http://127.0.0.1:5000";
 
-
 // LOAD ADMIN DASHBOARD
 document.addEventListener("DOMContentLoaded", function () {
     loadAdminStats();
@@ -47,22 +46,33 @@ function loadAllReports() {
     Promise.all([
         fetch(`${API_URL}/api/admin/all-items`, {
             credentials: "include"
-        }).then(response => response.json()),
+        }).then(response => {
+            if (!response.ok) throw new Error("Unable to load items");
+            return response.json();
+        }),
 
         fetch(`${API_URL}/api/admin/pending-claims`, {
             credentials: "include"
-        }).then(response => response.json()),
+        }).then(response => {
+            if (!response.ok) throw new Error("Unable to load pending claims");
+            return response.json();
+        }),
 
         fetch(`${API_URL}/api/admin/approved-claims`, {
             credentials: "include"
-        }).then(response => response.json()),
+        }).then(response => {
+            if (!response.ok) throw new Error("Unable to load approved claims");
+            return response.json();
+        }),
 
-        // Fetch all claims only for displaying Claimed By name.
-        // No separate Claim History table is created.
         fetch(`${API_URL}/api/admin/claim-history`, {
             credentials: "include"
-        }).then(response => response.json())
+        }).then(response => {
+            if (!response.ok) throw new Error("Unable to load claim history");
+            return response.json();
+        })
     ])
+
     .then(([items, pendingClaims, approvedClaims, allClaims]) => {
 
         const tableBody = document.getElementById("itemsTableBody");
@@ -84,17 +94,14 @@ function loadAllReports() {
 
         items.forEach(item => {
 
-            // Find pending claim for this item
             const pendingClaim = pendingClaims.find(
                 claim => Number(claim.item_id) === Number(item.item_id)
             );
 
-            // Find approved claim for this item
             const approvedClaim = approvedClaims.find(
                 claim => Number(claim.item_id) === Number(item.item_id)
             );
 
-            // Find latest claim for displaying Claimed By
             const itemClaims = allClaims
                 .filter(claim =>
                     Number(claim.item_id) === Number(item.item_id)
@@ -107,7 +114,6 @@ function loadAllReports() {
                 ? itemClaims[0]
                 : null;
 
-            // Claimed By name remains visible after approval/rejection
             const claimedBy =
                 latestClaim?.student_name ||
                 pendingClaim?.student_name ||
@@ -117,23 +123,25 @@ function loadAllReports() {
             let status = item.status || "Pending";
             let action = "-";
 
-            // Pending claim
+            // PENDING CLAIM
             if (pendingClaim) {
 
                 status = "Claim Pending";
 
                 action = `
-                    <button onclick="approveClaim(${pendingClaim.claim_id})">
+                    <button class="approve-btn"
+                        onclick="approveClaim(${pendingClaim.claim_id})">
                         Approve
                     </button>
 
-                    <button onclick="rejectClaim(${pendingClaim.claim_id})">
+                    <button class="reject-btn"
+                        onclick="rejectClaim(${pendingClaim.claim_id})">
                         Reject
                     </button>
                 `;
             }
 
-            // Approved claim
+            // APPROVED CLAIM
             else if (approvedClaim) {
 
                 if (approvedClaim.item_status === "Returned") {
@@ -146,14 +154,15 @@ function loadAllReports() {
                     status = "Handover Pending";
 
                     action = `
-                        <button onclick="completeHandover(${approvedClaim.claim_id})">
+                        <button class="handover-btn"
+                            onclick="completeHandover(${approvedClaim.claim_id})">
                             Complete Handover
                         </button>
                     `;
                 }
             }
 
-            // Rejected claim
+            // REJECTED CLAIM
             else if (
                 latestClaim &&
                 latestClaim.claim_status === "rejected"
@@ -177,7 +186,15 @@ function loadAllReports() {
             tableBody.appendChild(row);
         });
 
+        // Reapply currently selected filter after reloading reports
+        const activeButton = document.querySelector(".filter-bar button.active");
+
+        if (activeButton) {
+            const selectedType = activeButton.innerText.trim();
+            filterReports(selectedType, activeButton);
+        }
     })
+
     .catch(error => {
         console.log("Reports Error:", error);
 
@@ -260,16 +277,37 @@ function completeHandover(claimId) {
 function filterReports(type, btn) {
 
     const rows = document.querySelectorAll("#itemsTableBody tr");
+    const selectedType = type.trim().toLowerCase();
 
     rows.forEach(row => {
 
-        const itemType = row.cells[3]?.innerText.toLowerCase();
+        const itemType = row.cells[3]?.innerText.trim().toLowerCase() || "";
+        const itemStatus = row.cells[5]?.innerText.trim().toLowerCase() || "";
 
-        if (type === "all" || itemType === type.toLowerCase()) {
-            row.style.display = "";
-        } else {
-            row.style.display = "none";
+        let showRow = false;
+
+        if (selectedType === "all reports" || selectedType === "all") {
+            showRow = true;
         }
+        else if (selectedType === "lost") {
+            showRow = itemType === "lost";
+        }
+        else if (selectedType === "found") {
+            showRow = itemType === "found";
+        }
+        else if (selectedType === "pending") {
+            showRow = itemStatus.includes("pending");
+        }
+
+        row.style.display = showRow ? "" : "none";
     });
 
+    // ACTIVE FILTER BUTTON
+    document.querySelectorAll(".filter-bar button").forEach(button => {
+        button.classList.remove("active");
+    });
+
+    if (btn) {
+        btn.classList.add("active");
+    }
 }
