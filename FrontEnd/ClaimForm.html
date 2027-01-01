@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Claim Item</title>
+    <link rel="stylesheet" href="ClaimForm.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+
+    <h2>🔍 Smart Lost & Found</h2>
+
+    <div>
+        <a href="Home.html">Home</a>
+        <a href="Dashboard.html">Dashboard</a>
+        <a href="LostItems.html">Lost Items</a>
+        <a href="FoundItems.html">Found Items</a>
+        <a href="Notifications.html">🔔Notifications</a>
+        <a href="Login.html">Logout</a>
+    </div>
+
+</div>
+
+<div class="container">
+    <h2>Claim Item</h2>
+    <p>Provide details to prove that this item belongs to you.</p>
+
+    <form id="claimForm">
+
+        <label>Item ID</label>
+        <input type="text" id="item_id" readonly>
+
+        <label>Secret Answer</label>
+        <input type="text" id="secret_answer"
+        placeholder="Enter the secret answer" required>
+
+        <label>Claim Description</label>
+        <textarea id="claim_description"
+                  placeholder="Explain why this item belongs to you..."
+                  required></textarea>
+
+        <button type="submit">Submit Claim</button>
+
+        <p id="message"></p>
+
+    </form>
+</div>
+
+<script src="ClaimForm.js"></script>
+</body>
+</html>

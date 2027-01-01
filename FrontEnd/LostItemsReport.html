@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lost Items Report | Smart Lost & Found</title>
+
+    <link rel="stylesheet" href="Admin.css">
+    <link rel="stylesheet" href="LostItemsReport.css">
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="side-logo">
+            <span>⌕</span>
+            <h3>Smart Lost & Found</h3>
+            <p>ADMIN PANEL</p>
+        </div>
+
+        <nav class="side-menu">
+            <a href="Admin.html">📊 Dashboard</a>
+            <a href="Report.html" class="active">📋 Reports</a>
+            <a href="Matches.html">🤝 Matches</a>
+            <a href="Notifications.html">🔔 Notifications</a>
+        </nav>
+
+        <a href="Login.html" class="side-logout">🚪 Logout</a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <h2>Lost Items Report</h2>
+                <p>View date-wise lost items details</p>
+            </div>
+
+            <span class="admin-badge">👨‍💼 Admin</span>
+
+        </header>
+
+
+        <!-- BACK BUTTON -->
+        <button class="back-btn"
+                onclick="window.location.href='Report.html'">
+            ← Back to Reports
+        </button>
+
+
+        <!-- PRINT BUTTON -->
+        <button type="button" class="print-btn"
+                onclick="printLostReport()">
+            🖨 Print Report
+        </button>
+
+
+        <!-- DATE FILTER -->
+        <section class="report-filter">
+
+            <h3>Generate Lost Items Report</h3>
+
+            <div class="date-fields">
+
+                <div class="date-input">
+                    <label for="fromDate">From Date</label>
+                    <input type="date" id="fromDate">
+                </div>
+
+                <div class="date-input">
+                    <label for="toDate">To Date</label>
+                    <input type="date" id="toDate">
+                </div>
+
+                <button type="button" id="generateReport">
+                    Generate Report
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- TOTAL LOST ITEMS -->
+        <section class="report-summary">
+
+            <div>
+                <p>Total Lost Items</p>
+                <h2 id="totalLost">—</h2>
+            </div>
+
+            <div class="summary-icon">📦</div>
+
+        </section>
+
+
+        <!-- LOST ITEMS TABLE -->
+        <section class="report-table-container">
+
+            <h3>Lost Items Details</h3>
+
+            <div class="table-scroll">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Item ID</th>
+                            <th>User Name</th>
+                            <th>Item Name</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Location</th>
+                            <th>Lost Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="lostTableBody">
+
+                        <tr>
+                            <td colspan="8">
+                                Select dates and generate report.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="LostItemsReport.js"></script>
+
+</body>
+</html>

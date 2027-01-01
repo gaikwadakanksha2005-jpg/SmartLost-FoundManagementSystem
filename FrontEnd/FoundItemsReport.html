@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Found Items Report | Smart Lost & Found</title>
+
+    <link rel="stylesheet" href="Admin.css">
+    <link rel="stylesheet" href="FoundItemsReport.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>⌕ Smart Lost & Found</h2>
+        <p class="side-logo">ADMIN PANEL</p>
+
+        <nav class="side-menu">
+            <a href="Admin.html">📊 Dashboard</a>
+            <a href="Report.html" class="active">📋 Reports</a>
+            <a href="Matches.html">🤝 Matches</a>
+            <a href="Notifications.html">🔔 Notifications</a>
+        </nav>
+
+        <a href="Login.html" class="side-logout">🚪 Logout</a>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div>
+                <h2>Found Items Report</h2>
+                <p>View date-wise found items details</p>
+            </div>
+
+            <span class="admin-badge">👨‍💼 Admin</span>
+        </header>
+
+
+        <!-- BACK BUTTON -->
+       <button type="button"
+                class="back-button"
+                onclick="window.location.href='Report.html'">
+            ← Back to Reports
+       </button>
+
+
+        <!-- PRINT BUTTON -->
+        <button type="button" class="print-btn"
+                onclick="printFoundReport()">
+            🖨 Print Report
+        </button>
+
+
+        <!-- DATE FILTER -->
+        <section class="report-filter">
+            <h3>Generate Found Items Report</h3>
+
+            <div class="filter-fields">
+
+                <div>
+                    <label>From Date</label>
+                    <input type="date" id="fromDate">
+                </div>
+
+                <div>
+                    <label>To Date</label>
+                    <input type="date" id="toDate">
+                </div>
+
+                <button id="generateReport">
+                    Generate Report
+                </button>
+
+            </div>
+        </section>
+
+
+        <!-- TOTAL FOUND ITEMS -->
+        <section class="report-summary">
+            <div>
+                <p>Total Found Items</p>
+                <h2 id="totalFound">0</h2>
+            </div>
+        </section>
+
+
+        <!-- FOUND ITEMS TABLE -->
+        <section class="report-table">
+
+            <h3>Found Items Details</h3>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item ID</th>
+                            <th>Item Name</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Reported By</th>
+                            <th>Location</th>
+                            <th>Found Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="foundTableBody">
+                        <tr>
+                            <td colspan="8">
+                                Generate report to view records
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="FoundItemsReport.js"></script>
+
+</body>
+</html>

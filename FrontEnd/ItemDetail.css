@@ -1,0 +1,200 @@
+
+/* ITEM DETAILS PAGE CSS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #edf4ff;
+    color: #19385f;
+}
+
+/* NAVBAR - SAME AS LOGIN PAGE */
+
+.navbar {
+    min-height: 60px;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 7%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    gap: 12px;
+}
+
+.navbar h2 {
+    color: #19385f;
+    font-size: 21px;
+    font-weight: bold;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.navbar div {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #52647b;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: #287fd0;
+}
+
+/* MAIN BOX */
+
+.box {
+    background: white;
+    width: 88%;
+    max-width: 1200px;
+    margin: 20px auto 30px;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(40, 127, 208, 0.10);
+}
+
+/* IMAGE AND DETAILS LAYOUT */
+
+#details {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 30px;
+    width: 100%;
+}
+
+/* ITEM IMAGE */
+
+.top-img {
+    width: 38%;
+    height: 340px;
+    flex-shrink: 0;
+    object-fit: contain;
+    background: #f4f8ff;
+    border-radius: 14px;
+    padding: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+    transition: 0.3s;
+}
+
+.top-img:hover {
+    transform: scale(1.02);
+}
+
+/* ITEM INFORMATION */
+
+.details {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+}
+
+.details h1 {
+    margin: 10px 0;
+    font-size: 28px;
+    font-weight: 800;
+    color: #19385f;
+}
+
+.details p {
+    margin: 10px 0;
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+/* ITEM TYPE */
+
+.tag {
+    background: #e0f2fe;
+    color: #0369a1;
+    display: inline-block;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+/* STATUS */
+
+.status-pill {
+    background: #fff3cd;
+    color: #9a6a00;
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+/* GREY TEXT */
+
+.grey {
+    color: #78889d;
+}
+
+/* CATEGORY AND STATUS */
+
+.info-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    background: #f4f8ff;
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+.info-row p {
+    margin: 5px 0;
+}
+
+/* CLAIM BUTTON */
+
+.claim-btn {
+    background: #09264e;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-right: 10px;
+    margin-top: 15px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.claim-btn:hover {
+    background: #16477e;
+}
+
+/* BACK BUTTON */
+
+.white-btn {
+    background: white;
+    color: #19385f;
+    border: 1.5px solid #d5dce5;
+    padding: 11px 23px;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    font-size: 15px;
+}
+
+.white-btn:hover {
+    border-color: #287fd0;
+    color: #287fd0;
+}
